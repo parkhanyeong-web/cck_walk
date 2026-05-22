@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCK WALK — 활동 상세</title>
+  <link rel="stylesheet" as="style" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <script src="image-slot.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', -apple-system, sans-serif;
+      background: #f5f5f5; color: #111222;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    :root {
+      --dark: #111222; --orange: #FF5515; --orange-d: #cc4411;
+      --orange-l: #ff7a44; --orange-1: #ffe8dd; --orange-0: #fff5f1;
+      --gray-9: #111222; --gray-7: #3a3b52; --gray-5: #6b6c7e;
+      --gray-3: #d4d4da; --gray-1: #f3f3f5; --white: #ffffff;
+      --green: #2e9e6b; --amber: #c07000;
+      --radius: 12px; --shadow: 0 1px 4px rgba(17,18,34,.06), 0 4px 16px rgba(17,18,34,.05);
+    }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 clamp(16px,4vw,40px); }
+
+    /* ── Header ── */
+    .top-bar {
+      background: rgba(255,255,255,.97); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gray-3);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .top-bar-inner {
+      max-width: 860px; margin: 0 auto;
+      padding: 0 clamp(16px,4vw,40px);
+      height: 56px; display: flex; align-items: center; gap: 14px;
+    }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 600; color: var(--gray-5);
+      text-decoration: none; border: 1px solid var(--gray-3);
+      border-radius: 8px; padding: 5px 12px; background: var(--white);
+      transition: color .18s, border-color .18s;
+    }
+    .back-btn:hover { color: var(--orange); border-color: var(--orange); }
+    .top-bar-logo {
+      display: flex; align-items: center; gap: 8px; margin-left: auto;
+    }
+    .top-bar-logo img { height: 22px; width: auto; object-fit: contain; }
+    .top-bar-logo .tdiv { width: 1px; height: 16px; background: var(--gray-3); }
+    .top-pill {
+      font-size: 9px; font-weight: 700; letter-spacing: 1px;
+      color: var(--white); background: var(--orange);
+      padding: 2px 8px; border-radius: 20px;
+    }
+
+    /* ── Hero Band ── */
+    .detail-hero {
+      background: linear-gradient(140deg, #0a0b14, #111222 60%, #1c1d30);
+      padding: 36px 0 32px; position: relative;
+    }
+    .detail-hero::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--orange), var(--orange-l));
+    }
+    .detail-hero .container { position: relative; z-index: 1; }
+    .detail-eyebrow {
+      font-size: 10px; font-weight: 700; letter-spacing: 3px;
+      color: var(--orange); text-transform: uppercase; margin-bottom: 10px;
+    }
+    .detail-title {
+      font-size: clamp(18px,3vw,26px); font-weight: 700;
+      color: var(--white); line-height: 1.45; margin-bottom: 10px;
+    }
+    .detail-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .detail-date { font-size: 13px; color: rgba(255,255,255,.45); }
+    .status-pill {
+      font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px;
+    }
+    .s-done    { background: var(--orange-1); color: var(--orange); }
+    .s-active  { background: #fff3dc; color: var(--amber); border: 1px solid #f5c97a; }
+    .s-changed { background: #e6f7f0; color: var(--green); border: 1px solid #a3d9c3; }
+
+    /* ── Content ── */
+    .detail-body { padding: clamp(32px,5vw,60px) 0; }
+    .block { margin-bottom: 36px; }
+    .block-title {
+      font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
+      color: var(--orange); text-transform: uppercase;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+    }
+    .block-title::after { content: ''; flex: 1; height: 1px; background: var(--orange-1); }
+    .text-card {
+      background: var(--white); border: 1px solid var(--gray-3);
+      border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow);
+    }
+    .text-card p { font-size: 14px; color: var(--gray-7); line-height: 1.75; margin-bottom: 12px; }
+    .text-card p:last-child { margin-bottom: 0; }
+    .kv-grid {
+      display: grid; grid-template-columns: auto 1fr; gap: 10px 20px;
+      align-items: baseline;
+    }
+    .kv-k {
+      font-size: 11px; font-weight: 700; color: var(--gray-5);
+      text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap;
+    }
+    .kv-v { font-size: 14px; font-weight: 600; color: var(--gray-9); }
+    .kv-v.desc { font-weight: 400; color: var(--gray-7); }
+    .info-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+      gap: 12px; margin-bottom: 0;
+    }
+    .info-chip {
+      background: var(--orange-0); border: 1px solid var(--orange-1);
+      border-radius: 10px; padding: 14px 16px; text-align: center;
+    }
+    .info-chip-val { font-size: 22px; font-weight: 900; color: var(--orange); margin-bottom: 4px; }
+    .info-chip-label { font-size: 11px; color: var(--gray-5); }
+    ul.detail-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    ul.detail-list li {
+      font-size: 14px; color: var(--gray-7); padding-left: 18px;
+      position: relative; line-height: 1.6;
+    }
+    ul.detail-list li::before {
+      content: ''; position: absolute; left: 0; top: 9px;
+      width: 6px; height: 6px; border-radius: 50%; background: var(--orange);
+    }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .compare-card { background: var(--white); border: 1px solid var(--gray-3); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+    .compare-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+    .compare-label.before { color: var(--gray-5); }
+    .compare-label.after  { color: var(--orange); }
+    .compare-val { font-size: 14px; color: var(--gray-7); line-height: 1.6; }
+    .photo-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .photo-cap { font-size: 11px; color: var(--gray-5); margin-top: 6px; text-align: center; }
+    .note-box {
+      background: var(--gray-1); border: 1px solid var(--gray-3);
+      border-radius: 8px; padding: 14px 16px;
+      font-size: 12px; color: var(--gray-5); line-height: 1.65;
+    }
+    .step-list { display: flex; flex-direction: column; gap: 0; }
+    .step-item {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 0;
+      border-bottom: 1px solid var(--gray-1);
+    }
+    .step-item:last-child { border-bottom: none; }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--orange);
+      color: var(--white); font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-content { flex: 1; }
+    .step-title { font-size: 14px; font-weight: 600; color: var(--gray-9); margin-bottom: 3px; }
+    .step-desc { font-size: 12px; color: var(--gray-5); line-height: 1.6; }
+
+    /* ── Footer ── */
+    .detail-footer { background: var(--dark); padding: 24px 0; }
+    .detail-footer .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .detail-footer img { height: 18px; opacity: .4; filter: brightness(0) invert(1); }
+    .detail-footer span { font-size: 11px; color: rgba(255,255,255,.28); }
+
+    /* id=0 (not found) */
+    .not-found { padding: 80px 0; text-align: center; color: var(--gray-5); }
+
+    @media (max-width: 600px) {
+      .compare-grid { grid-template-columns: 1fr; }
+      .photo-row-2  { grid-template-columns: 1fr; }
+      .info-row     { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Top bar ── -->
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <a href="CCK WALK Project.html" class="back-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      사업 소개 페이지로
+    </a>
+    <div class="top-bar-logo">
+      <img src="logos/sarrang.png" alt="사랑의열매">
+      <div class="tdiv"></div>
+      <img src="logos/worldvision.png" alt="World Vision">
+      <span class="top-pill">CCK WALK</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── Dynamic content rendered by JS ── -->
+<div id="page-root"></div>
+
+<!-- ── Footer ── -->
+<footer class="detail-footer">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <img src="logos/sarrang.png" alt="사랑의열매">
+      <img src="logos/worldvision.png" alt="World Vision">
+    </div>
+    <span>© 2026 World Vision Korea · CCK WALK Project</span>
+  </div>
+</footer>
+
+<script>
+/* ── Data for each timeline item ── */
+const ITEMS = {
+  1: {
+    eyebrow: 'SECTION 02 · 활동 1',
+    title: '지방 당국 협의 및 선정 위원회 구성',
+    date: '2025년 12월',
+    status: '완료', statusClass: 's-done',
+    render: () => `
+      <div class="block">
+        <div class="block-title">활동 개요</div>
+        <div class="text-card">
+          <p>사업 착수와 함께 시리아 알레포 주 제벨 사만 지역의 지방 당국과 공식 협의를 진행하고,
+          투명하고 공정한 수혜 가구 선정을 위한 지역 선정 위원회를 구성하였습니다.</p>
+          <p>위원회는 지역 커뮤니티 대표, WVI 현지 직원, 지방 당국 관계자로 구성되며
+          Do No Harm 원칙 및 책무성(AAP) 기준에 따라 운영됩니다.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">주요 협의 결과</div>
+        <div class="text-card">
+          <div class="kv-grid">
+            <span class="kv-k">협의 대상</span>
+            <span class="kv-v">알레포 주 지방 당국, 제벨 사만 지역 커뮤니티 리더</span>
+            <span class="kv-k">위원회 구성</span>
+            <span class="kv-v">지역 대표 · WVI 현지 직원 · 지방 당국 관계자 포함</span>
+            <span class="kv-k">합의 내용</span>
+            <span class="kv-v desc">취약 가구 선정 기준, 접수 절차, 모니터링 방식 등 사업 운영 원칙 공동 수립</span>
+            <span class="kv-k">사업 원칙</span>
+            <span class="kv-v desc">Do No Harm · 취약계층 중심 · 인도적지원 조정 체계 기반</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">선정 위원회 운영 절차</div>
+        <div class="text-card">
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <div class="step-title">킥오프 회의 개최</div>
+                <div class="step-desc">지방 당국 및 커뮤니티 리더 대상 사업 목적 및 운영 방식 공유</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <div class="step-title">위원회 구성 및 역할 분담</div>
+                <div class="step-desc">가구 선정 심사, 탈락 처리, 민원 접수 등 역할 배정</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <div class="step-title">선정 기준 문서화</div>
+                <div class="step-desc">IPC 취약성 지표 기반 선정 기준 합의 및 서면 확정</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <div class="step-title">접수 공고 및 신청 안내</div>
+                <div class="step-desc">공식 채널(지역 방송, 커뮤니티 모임)을 통한 사업 참여 안내</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">현장 사진</div>
+        <div class="photo-row-2">
+          <div>
+            <image-slot id="d1-p1" placeholder="협의 현장 사진 1" shape="rounded"
+                        style="width:100%;aspect-ratio:4/3;display:block;"></image-slot>
+            <p class="photo-cap">지방 당국 협의 현장</p>
+          </div>
+          <div>
+            <image-slot id="d1-p2" placeholder="위원회 구성 사진" shape="rounded"
+                        style="width:100%;aspect-ratio:4/3;display:block;"></image-slot>
+            <p class="photo-cap">선정 위원회 구성 회의</p>
+          </div>
+        </div>
+      </div>
+    `
+  },
+
+  2: {
+    eyebrow: 'SECTION 02 · 활동 2',
+    title: '접수·현장 실사 및 190가구 최종 선정 완료',
+    date: '2026년 3월 말',
+    status: '완료', statusClass: 's-done',
+    render: () => `
+      <div class="block">
+        <div class="info-row">
+          <div class="info-chip">
+            <div class="info-chip-val">190</div>
+            <div class="info-chip-label">최종 선정 가구</div>
+          </div>
+          <div class="info-chip">
+            <div class="info-chip-val">IPC</div>
+            <div class="info-chip-label">취약성 지표 기반 선정</div>
+          </div>
+          <div class="info-chip">
+            <div class="info-chip-val">AAP</div>
+            <div class="info-chip-label">탈락 사유 투명 전달</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">선정 절차</div>
+        <div class="text-card">
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <div class="step-title">신청 접수</div>
+                <div class="step-desc">지역 공고를 통해 대상 가구 신청 접수. 신청서 작성 및 기초 정보 수집.</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <div class="step-title">서류 심사</div>
+                <div class="step-desc">IPC 취약성 지표(식량불안, 소득 수준, 가족 구성 등) 기반 1차 서류 검토</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <div class="step-title">현장 실사</div>
+                <div class="step-desc">WVI 현지 직원이 신청 가구를 직접 방문하여 생활 여건 확인 및 취약성 검증</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <div class="step-title">위원회 심의 및 최종 선정</div>
+                <div class="step-desc">선정 위원회 심의를 통해 190가구 최종 확정. 탈락 가구에 대한 사유 투명 전달 및 타 클러스터 연계.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">선정 기준 주요 지표</div>
+        <div class="text-card">
+          <ul class="detail-list">
+            <li>IPC 3단계(위기) 이상에 해당하는 식량불안 가구</li>
+            <li>여성 가장, 장애인, 고령자 등 취약계층 우선 배려</li>
+            <li>캠프 외 거주 실향민(IDP) 및 귀환민 포함</li>
+            <li>타 인도적 지원 프로그램과의 중복 수혜 여부 확인</li>
+            <li>사업 참여 의사 및 지역 거주 안정성 확인</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">탈락 가구 처리</div>
+        <div class="text-card">
+          <p>선정되지 못한 가구에 대해서는 탈락 사유를 명확히 전달하고,
+          타 클러스터(FSL, CWG 등)의 지원 프로그램으로 연계하여 지원 공백을 최소화하였습니다.</p>
+          <p>민원 접수 채널을 공개하여 이의 신청이 가능하도록 AAP 원칙을 준수하였습니다.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">현장 사진</div>
+        <div class="photo-row-2">
+          <div>
+            <image-slot id="d2-p1" placeholder="현장 실사 사진" shape="rounded"
+                        style="width:100%;aspect-ratio:4/3;display:block;"></image-slot>
+            <p class="photo-cap">현장 실사 방문</p>
+          </div>
+          <div>
+            <image-slot id="d2-p2" placeholder="선정 결과 전달 사진" shape="rounded"
+                        style="width:100%;aspect-ratio:4/3;display:block;"></image-slot>
+            <p class="photo-cap">선정 결과 전달</p>
+          </div>
+        </div>
+      </div>
+    `
+  },
+
+  3: {
+    eyebrow: 'SECTION 02 · 활동 3',
+    title: 'FFS 현장 실습 운영 및 모니터링',
+    date: '2026년 4월 ~',
+    status: '진행 중', statusClass: 's-active',
+    render: () => `
+      <div class="block">
+        <div class="info-row">
+          <div class="info-chip">
+            <div class="info-chip-val">190</div>
+            <div class="info-chip-label">FFS 참여 가구</div>
+          </div>
+          <div class="info-chip">
+            <div class="info-chip-val">밀 재배</div>
+            <div class="info-chip-label">핵심 교육 작물</div>
+          </div>
+          <div class="info-chip">
+            <div class="info-chip-val">생육 주기</div>
+            <div class="info-chip-label">맞춤형 교육 설계</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">FFS 교육 개요</div>
+        <div class="text-card">
+          <p>FFS(Farmer Field School, 농업인 현장 학교)는 실제 농지에서 이루어지는
+          참여형 농업 교육 방식입니다. 선정된 190가구가 직접 밀 재배 실습에 참여하며,
+          이론보다 실습 중심으로 농업 역량을 강화합니다.</p>
+          <p>교육은 밀의 생육 단계별 주기(파종→발아→성장→수확)에 맞추어 단계적으로 진행되며,
+          현지 농업 전문가와 WVI 직원이 공동으로 운영합니다.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">교육 내용</div>
+        <div class="text-card">
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <div class="step-title">파종 및 토지 준비</div>
+                <div class="step-desc">토양 상태 파악, 씨앗 선별 및 파종 방법, 밀도 조절 실습</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <div class="step-title">작물 관리 및 병해충 방제</div>
+                <div class="step-desc">생육 단계별 관개, 비료 투입 시기, 해충·병해 예방 및 대응 방법</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <div class="step-title">수확 및 저장</div>
+                <div class="step-desc">수확 시기 판단, 수확 후 처리(건조·탈곡), 안전한 저장 방법</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <div class="step-title">농가 네트워크 활용</div>
+                <div class="step-desc">소규모 농가 간 정보 공유 및 협업 체계 구축, 지역 시장 연계</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">현재 진행 상황</div>
+        <div class="text-card">
+          <ul class="detail-list">
+            <li>1단계 파종 및 생육 초기 교육 진행 완료</li>
+            <li>2단계 작물 관리·병해충 방제 교육 진행 중 (2026년 5~6월 예정)</li>
+            <li>정기 현장 모니터링 — WVI 현지 직원이 격주 방문 점검</li>
+            <li>교육 참여율 및 작물 생육 상태 데이터 수집 중</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">현장 사진</div>
+        <div class="photo-row-2">
+          <div>
+            <image-slot id="d3-p1" placeholder="FFS 교육 현장 사진 1" shape="rounded"
+                        style="width:100%;aspect-ratio:4/3;display:block;"></image-slot>
+            <p class="photo-cap">FFS 현장 교육 모습</p>
+          </div>
+          <div>
+            <image-slot id="d3-p2" placeholder="FFS 교육 현장 사진 2" shape="rounded"
+                        style="width:100%;aspect-ratio:4/3;display:block;"></image-slot>
+            <p class="photo-cap">밀 재배 실습</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-box">
+        ※ 본 페이지의 내용은 2026년 3월 31일 기준입니다. 최신 진행 상황은 담당자에게 문의하세요.
+      </div>
+    `
+  },
+
+  4: {
+    eyebrow: 'SECTION 02 · 활동 4',
+    title: '현금·바우처 배분 계획 변경 승인',
+    date: '2026년 3월 (승인 완료)',
+    status: '승인 완료', statusClass: 's-changed',
+    render: () => `
+      <div class="block">
+        <div class="block-title">변경 개요</div>
+        <div class="text-card">
+          <p>사업 진행 과정에서 현지 상황 및 수혜 가구의 필요를 종합적으로 고려한 결과,
+          초기 배분 계획을 일부 변경하여 현금과 농업 바우처를 병행 지원하는 방식으로 전환하였습니다.</p>
+          <p>변경된 계획은 사업 주관 기관인 사랑의열매 및 관계 당국의 공식 승인을 완료하였습니다.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">계획 변경 내용</div>
+        <div class="compare-grid">
+          <div class="compare-card">
+            <div class="compare-label before">변경 전</div>
+            <div class="compare-val">
+              단일 현금 배분 방식<br>
+              가구당 현금 <strong>$400</strong> (일시 지급)
+            </div>
+          </div>
+          <div class="compare-card">
+            <div class="compare-label after">변경 후 (승인 완료)</div>
+            <div class="compare-val">
+              현금 + 농업 바우처 병행 지원<br>
+              현금 <strong>$200</strong> + 농업 바우처 <strong>$200</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">변경 사유</div>
+        <div class="text-card">
+          <ul class="detail-list">
+            <li>현금 단일 지원보다 식량 생산 자립에 직결되는 농업 바우처 병행이 효과적임을 현장 파악</li>
+            <li>FFS 교육과 연계하여 바우처를 통해 종자·비료 등 농업 투입물을 직접 구입할 수 있도록 지원</li>
+            <li>중장기 식량안보 회복 목표에 부합하는 방식으로 전환</li>
+            <li>수혜 가구 대표 의견 수렴 결과 현금+바우처 병행 방식 선호 확인</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">향후 배분 일정</div>
+        <div class="text-card">
+          <div class="kv-grid">
+            <span class="kv-k">현금 배분</span>
+            <span class="kv-v">2026년 6월 예정 — 가구당 $200, 190가구</span>
+            <span class="kv-k">바우처 배분</span>
+            <span class="kv-v">2026년 7~8월 예정 — 가구당 $200, 종자·비료·농자재 구입 용도</span>
+            <span class="kv-k">배분 방식</span>
+            <span class="kv-v desc">현금 — 모바일 송금 또는 현장 지급 / 바우처 — 지정 공급업체 연계</span>
+            <span class="kv-k">모니터링</span>
+            <span class="kv-v desc">배분 후 사용 현황 현장 방문 및 설문 조사 실시</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">관련 사진</div>
+        <div class="photo-row-2">
+          <div>
+            <image-slot id="d4-p1" placeholder="계획 변경 협의 사진" shape="rounded"
+                        style="width:100%;aspect-ratio:4/3;display:block;"></image-slot>
+            <p class="photo-cap">계획 변경 협의 현장</p>
+          </div>
+          <div>
+            <image-slot id="d4-p2" placeholder="승인 관련 사진" shape="rounded"
+                        style="width:100%;aspect-ratio:4/3;display:block;"></image-slot>
+            <p class="photo-cap">승인 완료 관련 현장</p>
+          </div>
+        </div>
+      </div>
+    `
+  }
+};
+
+/* ── Render logic ── */
+function render() {
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get('id'), 10);
+  const item = ITEMS[id];
+  const root = document.getElementById('page-root');
+
+  if (!item) {
+    root.innerHTML = `<div class="not-found container">
+      <p style="font-size:48px;margin-bottom:16px;">🔍</p>
+      <p style="font-size:18px;font-weight:700;margin-bottom:8px;">페이지를 찾을 수 없습니다.</p>
+      <p>올바른 활동 번호를 포함한 URL로 접근해 주세요.</p>
+    </div>`;
+    return;
+  }
+
+  document.title = `CCK WALK — ${item.title}`;
+
+  root.innerHTML = `
+    <section class="detail-hero">
+      <div class="container">
+        <p class="detail-eyebrow">${item.eyebrow}</p>
+        <h1 class="detail-title">${item.title}</h1>
+        <div class="detail-meta">
+          <span class="detail-date">${item.date}</span>
+          <span class="status-pill ${item.statusClass}">${item.status}</span>
+        </div>
+      </div>
+    </section>
+    <div class="detail-body">
+      <div class="container">
+        ${item.render()}
+      </div>
+    </div>
+  `;
+}
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCK WALK — Layout Wireframes</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: #f0ede8; }
+  #root { width: 100%; height: 100%; }
+
+  /* Sketchy wireframe base */
+  .wf { font-family: 'Noto Sans KR', sans-serif; }
+  .wf-label {
+    font-family: 'Caveat', cursive;
+    font-size: 13px;
+    color: #888;
+    text-align: center;
+    margin-top: 6px;
+    letter-spacing: 0.5px;
+  }
+  .wf-badge {
+    font-family: 'Caveat', cursive;
+    font-size: 11px;
+    background: #e8f0fe;
+    color: #3b5bdb;
+    border: 1px solid #c5d3f5;
+    border-radius: 20px;
+    padding: 2px 10px;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+
+  /* Sketch box styles */
+  .box { background: #fff; border: 1.5px solid #ccc; border-radius: 3px; }
+  .box-dark { background: #2b3a5c; border: 1.5px solid #2b3a5c; border-radius: 3px; }
+  .box-mid { background: #dbe3f5; border: 1.5px solid #b3c0e0; border-radius: 3px; }
+  .box-dash { background: #f7f7f7; border: 2px dashed #bbb; border-radius: 4px; }
+  .box-blue { background: #e8f0fe; border: 1.5px solid #93aef0; border-radius: 3px; }
+  .box-accent { background: #1a3680; border-radius: 3px; }
+
+  /* Typography in wireframes */
+  .wf-h { font-family: 'Caveat', cursive; font-weight: 700; }
+  .wf-body { font-family: 'Caveat', cursive; font-weight: 400; color: #555; font-size: 12px; line-height: 1.5; }
+
+  .section-label {
+    font-family: 'Caveat', cursive;
+    font-size: 11px;
+    color: #aaa;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel">
+
+/* ──────────────────────────────────────────────
+   공통 Sketch 컴포넌트들
+────────────────────────────────────────────── */
+
+const Rect = ({ w, h, style = {}, children, className = 'box' }) => (
+  <div className={className} style={{ width: w, height: h, display:'flex', alignItems:'center', justifyContent:'center', overflow:'hidden', flexShrink:0, ...style }}>
+    {children}
+  </div>
+);
+
+const Label = ({ children, size=12, color='#666', weight=400, font='Caveat' }) => (
+  <span style={{ fontFamily:`'${font}', cursive`, fontSize:size, color, fontWeight:weight, lineHeight:1.3, textAlign:'center' }}>
+    {children}
+  </span>
+);
+
+const SectionTitle = ({ children }) => (
+  <div style={{ fontFamily:"'Caveat',cursive", fontSize:14, fontWeight:700, color:'#2b3a5c', borderLeft:'3px solid #3b5bdb', paddingLeft:8, marginBottom:8 }}>
+    {children}
+  </div>
+);
+
+const Annotation = ({ children, style={} }) => (
+  <div style={{ fontFamily:"'Caveat',cursive", fontSize:11, color:'#e67e22', background:'#fff9f0', border:'1px dashed #f0a060', borderRadius:3, padding:'3px 7px', display:'inline-block', ...style }}>
+    ✏️ {children}
+  </div>
+);
+
+const Divider = ({ color='#e5e5e5', my=12 }) => (
+  <div style={{ width:'100%', height:1, background:color, marginTop:my, marginBottom:my }} />
+);
+
+/* ──────────────────────────────────────────────
+   옵션 A: 타임라인 중심형
+────────────────────────────────────────────── */
+const OptionA = () => (
+  <div className="wf" style={{ width:380, background:'#f7f8fc', border:'1px solid #ddd', borderRadius:4, overflow:'hidden', fontSize:12 }}>
+
+    {/* Header */}
+    <div style={{ background:'#1a3680', padding:'10px 14px', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+      <Label size={13} color='#fff' weight={700}>월드비전 로고</Label>
+      <Label size={11} color='rgba(255,255,255,0.7)'>CCK WALK</Label>
+    </div>
+
+    {/* Hero */}
+    <div className="box-dark" style={{ padding:'22px 16px', textAlign:'center' }}>
+      <div style={{ fontFamily:"'Caveat',cursive", fontSize:11, color:'#93aef0', letterSpacing:2, marginBottom:6 }}>CCK WALK PROJECT</div>
+      <div style={{ fontFamily:"'Caveat',cursive", fontSize:16, fontWeight:700, color:'#fff', lineHeight:1.4, marginBottom:8 }}>
+        시리아 알레포 주<br/>식량안보 강화 사업
+      </div>
+      <div style={{ fontFamily:"'Caveat',cursive", fontSize:11, color:'rgba(255,255,255,0.6)' }}>2025.11.10 ~ 2026.10.31</div>
+    </div>
+
+    {/* Stats Cards */}
+    <div style={{ padding:'14px 14px 0', display:'grid', gridTemplateColumns:'1fr 1fr', gap:8 }}>
+      {[
+        {label:'수행기관', val:'월드비전'},
+        {label:'총 지원액', val:'5억원'},
+        {label:'지원 가구', val:'190가구'},
+        {label:'집행률', val:'16.54%'},
+      ].map((d,i) => (
+        <div key={i} className="box" style={{ padding:'10px 10px', textAlign:'center' }}>
+          <div style={{ fontFamily:"'Caveat',cursive", fontSize:10, color:'#888', marginBottom:4 }}>{d.label}</div>
+          <div style={{ fontFamily:"'Caveat',cursive", fontSize:15, fontWeight:700, color:'#1a3680' }}>{d.val}</div>
+        </div>
+      ))}
+    </div>
+
+    <Divider my={14} />
+
+    {/* Section 2: 타임라인 */}
+    <div style={{ padding:'0 14px' }}>
+      <SectionTitle>사업 진행 현황</SectionTitle>
+      <div style={{ display:'flex', flexDirection:'column', gap:0, position:'relative', paddingLeft:20 }}>
+        <div style={{ position:'absolute', left:7, top:8, bottom:8, width:2, background:'#c5d3f5' }} />
+        {[
+          { step:'완료', text:'위원회 구성 및 가구 선정', date:'2025.12 ~ 2026.03' },
+          { step:'진행', text:'FFS 현장 실습 운영', date:'2026.04 ~' },
+          { step:'예정', text:'현금·바우처 배분', date:'2026.05 ~' },
+        ].map((s, i) => (
+          <div key={i} style={{ display:'flex', alignItems:'flex-start', marginBottom:12, position:'relative' }}>
+            <div style={{
+              width:14, height:14, borderRadius:'50%', flexShrink:0, marginRight:8,
+              background: s.step==='완료' ? '#3b5bdb' : s.step==='진행' ? '#fff' : '#f0f0f0',
+              border: `2px solid ${s.step==='완료' ? '#3b5bdb' : s.step==='진행' ? '#3b5bdb' : '#ccc'}`,
+              marginTop:2
+            }} />
+            <div>
+              <div style={{ fontFamily:"'Caveat',cursive", fontSize:12, fontWeight:700, color:'#2b3a5c' }}>{s.text}</div>
+              <div style={{ fontFamily:"'Caveat',cursive", fontSize:10, color:'#999' }}>{s.date}</div>
+            </div>
+            <div style={{
+              marginLeft:'auto', fontFamily:"'Caveat',cursive", fontSize:10,
+              padding:'1px 7px', borderRadius:10, flexShrink:0,
+              background: s.step==='완료' ? '#e8f0fe' : s.step==='진행' ? '#fff8e1' : '#f5f5f5',
+              color: s.step==='완료' ? '#3b5bdb' : s.step==='진행' ? '#e67e22' : '#999',
+              border: `1px solid ${s.step==='완료' ? '#93aef0' : s.step==='진행' ? '#f0c060' : '#ddd'}`
+            }}>{s.step}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Progress bar */}
+      <div className="box" style={{ padding:'10px 12px', marginTop:4, marginBottom:14 }}>
+        <div style={{ display:'flex', justifyContent:'space-between', marginBottom:5 }}>
+          <Label size={10} color='#888'>집행 현황 (2026.3.31 기준)</Label>
+          <Label size={11} color='#3b5bdb' weight={700}>16.54%</Label>
+        </div>
+        <div style={{ height:8, background:'#eee', borderRadius:4, overflow:'hidden' }}>
+          <div style={{ width:'16.54%', height:'100%', background:'#3b5bdb', borderRadius:4 }} />
+        </div>
+        <div style={{ display:'flex', justifyContent:'space-between', marginTop:5 }}>
+          <Label size={10} color='#888'>집행: 82,697,395원</Label>
+          <Label size={10} color='#bbb'>총액: 500,000,000원</Label>
+        </div>
+      </div>
+    </div>
+
+    {/* Section 3: 중간점검 */}
+    <div style={{ padding:'0 14px' }}>
+      <SectionTitle>중간 점검 내용</SectionTitle>
+      <Rect w='100%' h={80} className='box-dash' style={{ marginBottom:8 }}>
+        <Label size={11} color='#bbb'>📊 참여자 현황 대시보드<br/>(이미지 / BI 임베드 영역)</Label>
+      </Rect>
+      <div className="box-accent" style={{ padding:'10px', textAlign:'center', cursor:'pointer', marginBottom:14 }}>
+        <Label size={12} color='#fff' weight={700}>📋 AAP Log book 보러가기 →</Label>
+      </div>
+    </div>
+
+    {/* Section 4: 영상 */}
+    <div style={{ padding:'0 14px 14px' }}>
+      <SectionTitle>사업 홍보 영상</SectionTitle>
+      <Rect w='100%' h={0} className='box-dash' style={{ paddingBottom:'56.25%', position:'relative', height:'auto' }}>
+        <div style={{ position:'absolute', inset:0, display:'flex', alignItems:'center', justifyContent:'center' }}>
+          <Label size={11} color='#bbb'>▶ 유튜브 영상 임베드 영역 (16:9)</Label>
+        </div>
+      </Rect>
+    </div>
+
+    {/* Footer */}
+    <div style={{ background:'#2b3a5c', padding:'10px 14px', textAlign:'center' }}>
+      <Label size={10} color='rgba(255,255,255,0.5)'>© 2026 World Vision Korea · CCK WALK Project</Label>
+    </div>
+  </div>
+);
+
+/* ──────────────────────────────────────────────
+   옵션 B: 대시보드형 (데이터 전면)
+────────────────────────────────────────────── */
+const OptionB = () => (
+  <div className="wf" style={{ width:380, background:'#f7f8fc', border:'1px solid #ddd', borderRadius:4, overflow:'hidden', fontSize:12 }}>
+
+    {/* Sticky nav */}
+    <div style={{ background:'#fff', borderBottom:'1px solid #e5e5e5', padding:'8px 14px', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+      <Label size={13} color='#1a3680' weight={700}>🌐 월드비전</Label>
+      <div style={{ display:'flex', gap:10 }}>
+        {['사업소개','진행현황','점검','영상'].map(n=>(
+          <Label key={n} size={10} color='#666'>{n}</Label>
+        ))}
+      </div>
+    </div>
+
+    {/* Hero with stats overlay */}
+    <div className="box-dark" style={{ padding:'18px 16px 14px' }}>
+      <div style={{ fontFamily:"'Caveat',cursive", fontSize:11, color:'#93aef0', letterSpacing:2, marginBottom:4 }}>CCK WALK PROJECT</div>
+      <div style={{ fontFamily:"'Caveat',cursive", fontSize:15, fontWeight:700, color:'#fff', lineHeight:1.4, marginBottom:12 }}>
+        시리아 알레포 주 식량안보<br/>강화 사업
+      </div>
+      {/* stat bar */}
+      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:8 }}>
+        {[
+          {label:'총 지원액', val:'5억원'},
+          {label:'지원가구', val:'190'},
+          {label:'집행률', val:'16.54%'},
+        ].map((d,i)=>(
+          <div key={i} style={{ background:'rgba(255,255,255,0.1)', borderRadius:4, padding:'8px 6px', textAlign:'center' }}>
+            <div style={{ fontFamily:"'Caveat',cursive", fontSize:16, fontWeight:700, color:'#fff' }}>{d.val}</div>
+            <div style={{ fontFamily:"'Caveat',cursive", fontSize:9, color:'rgba(255,255,255,0.6)' }}>{d.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Section 1: 사업 소개 */}
+    <div style={{ padding:'14px' }}>
+      <SectionTitle>사업 소개</SectionTitle>
+      <div style={{ display:'flex', flexDirection:'column', gap:6 }}>
+        {[
+          {k:'수행기관', v:'사회복지법인 월드비전'},
+          {k:'총 기간', v:'2025.11.10. ~ 2026.10.31.'},
+          {k:'총 지원액', v:'500,000,000원'},
+          {k:'현재 지원액', v:'350,000,000원'},
+        ].map((r,i)=>(
+          <div key={i} style={{ display:'flex', gap:8, alignItems:'center' }}>
+            <div style={{ fontFamily:"'Caveat',cursive", fontSize:10, color:'#fff', background:'#3b5bdb', padding:'2px 8px', borderRadius:10, flexShrink:0 }}>{r.k}</div>
+            <div style={{ fontFamily:"'Caveat',cursive", fontSize:12, color:'#333' }}>{r.v}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <Divider my={0} />
+
+    {/* Section 2: Step 인디케이터 */}
+    <div style={{ padding:'14px' }}>
+      <SectionTitle>사업 진행 현황</SectionTitle>
+      <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:0, marginBottom:14 }}>
+        {[
+          { n:'01', t:'가구\n선정', done:true },
+          { n:'02', t:'FFS\n운영', done:true },
+          { n:'03', t:'바우처\n배분', done:false },
+        ].map((s, i) => (
+          <React.Fragment key={i}>
+            <div style={{ textAlign:'center' }}>
+              <div style={{
+                width:36, height:36, borderRadius:'50%', margin:'0 auto 4px',
+                background: s.done ? '#3b5bdb' : '#e5e5e5',
+                display:'flex', alignItems:'center', justifyContent:'center'
+              }}>
+                <Label size={11} color={s.done?'#fff':'#999'} weight={700}>{s.n}</Label>
+              </div>
+              <Label size={9} color={s.done?'#2b3a5c':'#bbb'}>{s.t}</Label>
+            </div>
+            {i < 2 && <div style={{ flex:1, height:2, background: s.done ? '#3b5bdb' : '#e5e5e5', margin:'0 4px', marginBottom:20 }} />}
+          </React.Fragment>
+        ))}
+      </div>
+
+      {/* Two stat boxes */}
+      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:8 }}>
+        <div className="box" style={{ padding:'10px', textAlign:'center' }}>
+          <div style={{ fontFamily:"'Caveat',cursive", fontSize:10, color:'#888', marginBottom:2 }}>지원 금액</div>
+          <div style={{ fontFamily:"'Caveat',cursive", fontSize:13, fontWeight:700, color:'#1a3680' }}>350,000,000원</div>
+        </div>
+        <div className="box" style={{ padding:'10px', textAlign:'center' }}>
+          <div style={{ fontFamily:"'Caveat',cursive", fontSize:10, color:'#888', marginBottom:2 }}>집행 금액</div>
+          <div style={{ fontFamily:"'Caveat',cursive", fontSize:13, fontWeight:700, color:'#3b5bdb' }}>82,697,395원</div>
+        </div>
+      </div>
+
+      {/* Progress */}
+      <div style={{ marginTop:10, padding:'10px 12px', background:'#f0f4ff', borderRadius:4 }}>
+        <div style={{ display:'flex', justifyContent:'space-between', marginBottom:5 }}>
+          <Label size={10} color='#666'>전체 집행률</Label>
+          <Label size={12} color='#3b5bdb' weight={700}>16.54%</Label>
+        </div>
+        <div style={{ height:10, background:'#dce4f5', borderRadius:5, overflow:'hidden' }}>
+          <div style={{ width:'16.54%', height:'100%', background:'linear-gradient(90deg, #3b5bdb, #5c7ef0)', borderRadius:5 }} />
+        </div>
+      </div>
+    </div>
+
+    {/* Section 3 */}
+    <div style={{ padding:'0 14px 14px' }}>
+      <SectionTitle>중간 점검 내용</SectionTitle>
+      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:8, marginBottom:10 }}>
+        <Rect w='100%' h={70} className='box-dash'>
+          <Label size={10} color='#bbb'>📊 대시보드</Label>
+        </Rect>
+        <div style={{ display:'flex', flexDirection:'column', gap:6 }}>
+          <div className="box-blue" style={{ padding:'8px', borderRadius:4 }}>
+            <Label size={10} color='#3b5bdb'>• 탈락 사유 투명 전달</Label>
+          </div>
+          <div className="box-blue" style={{ padding:'8px', borderRadius:4 }}>
+            <Label size={10} color='#3b5bdb'>• 공식 채널 권리 안내</Label>
+          </div>
+        </div>
+      </div>
+      <div className="box-accent" style={{ padding:'10px', textAlign:'center', borderRadius:4 }}>
+        <Label size={12} color='#fff' weight={700}>📋 AAP Log book 보러가기 →</Label>
+      </div>
+    </div>
+
+    {/* Section 4 */}
+    <div style={{ padding:'0 14px 14px' }}>
+      <SectionTitle>사업 홍보 영상</SectionTitle>
+      <div style={{ position:'relative', paddingBottom:'56.25%', background:'#1a1a2e', borderRadius:4 }}>
+        <div style={{ position:'absolute', inset:0, display:'flex', alignItems:'center', justifyContent:'center' }}>
+          <Label size={11} color='rgba(255,255,255,0.4)'>▶ 영상 임베드 영역</Label>
+        </div>
+      </div>
+    </div>
+
+    {/* Footer */}
+    <div style={{ background:'#2b3a5c', padding:'10px 14px', textAlign:'center' }}>
+      <Label size={10} color='rgba(255,255,255,0.5)'>© 2026 World Vision Korea · CCK WALK Project</Label>
+    </div>
+  </div>
+);
+
+/* ──────────────────────────────────────────────
+   옵션 C: 보고서형 (사이드바 레이아웃)
+────────────────────────────────────────────── */
+const OptionC = () => (
+  <div className="wf" style={{ width:380, background:'#f7f8fc', border:'1px solid #ddd', borderRadius:4, overflow:'hidden', fontSize:12 }}>
+
+    {/* Header */}
+    <div style={{ background:'#fff', borderBottom:'2px solid #1a3680', padding:'8px 14px', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+      <Label size={13} color='#1a3680' weight={700}>월드비전</Label>
+      <div style={{ background:'#1a3680', padding:'3px 10px', borderRadius:2 }}>
+        <Label size={10} color='#fff'>CCK WALK</Label>
+      </div>
+    </div>
+
+    {/* Hero: split layout */}
+    <div style={{ display:'grid', gridTemplateColumns:'1.5fr 1fr', minHeight:110 }}>
+      <div className="box-dark" style={{ padding:'16px 14px', border:'none' }}>
+        <div style={{ fontFamily:"'Caveat',cursive", fontSize:10, color:'#93aef0', letterSpacing:2, marginBottom:6 }}>SYRIA · 알레포 주</div>
+        <div style={{ fontFamily:"'Caveat',cursive", fontSize:14, fontWeight:700, color:'#fff', lineHeight:1.5 }}>
+          식량안보<br/>강화 사업
+        </div>
+        <div style={{ fontFamily:"'Caveat',cursive", fontSize:10, color:'rgba(255,255,255,0.5)', marginTop:6 }}>
+          2025.11 ~ 2026.10
+        </div>
+      </div>
+      <div style={{ background:'#e8f0fe', padding:'12px 10px', display:'flex', flexDirection:'column', gap:8 }}>
+        {[
+          {v:'5억원', l:'총 지원액'},
+          {v:'190가구', l:'선정 완료'},
+          {v:'16.54%', l:'집행률'},
+        ].map((d,i)=>(
+          <div key={i} style={{ borderLeft:'3px solid #3b5bdb', paddingLeft:8 }}>
+            <div style={{ fontFamily:"'Caveat',cursive", fontSize:14, fontWeight:700, color:'#1a3680' }}>{d.v}</div>
+            <div style={{ fontFamily:"'Caveat',cursive", fontSize:9, color:'#666' }}>{d.l}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Section 1: 사업 소개 */}
+    <div style={{ padding:'14px' }}>
+      <SectionTitle>사업 소개</SectionTitle>
+      <div style={{ background:'#fff', border:'1px solid #e5e5e5', borderRadius:4, padding:'12px' }}>
+        <div style={{ display:'grid', gridTemplateColumns:'auto 1fr', gap:'6px 12px' }}>
+          {[
+            ['수행기관','사회복지법인 월드비전'],
+            ['영문기관','World Vision Intl. Syria Response'],
+            ['사업기간','2025.11.10. ~ 2026.10.31.'],
+            ['총 지원액','500,000,000원'],
+          ].map(([k,v],i)=>(
+            <React.Fragment key={i}>
+              <div style={{ fontFamily:"'Caveat',cursive", fontSize:10, color:'#999', whiteSpace:'nowrap' }}>{k}</div>
+              <div style={{ fontFamily:"'Caveat',cursive", fontSize:11, color:'#333' }}>{v}</div>
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    {/* Section 2: 3단 카드 + 집행 */}
+    <div style={{ padding:'0 14px 14px' }}>
+      <SectionTitle>사업 진행 현황</SectionTitle>
+      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:6, marginBottom:10 }}>
+        {[
+          { num:'01', title:'가구 선정', sub:'190가구\n최종 완료', color:'#3b5bdb' },
+          { num:'02', title:'FFS 운영', sub:'작물 주기\n맞춤 실습', color:'#3b5bdb' },
+          { num:'03', title:'배분 변경', sub:'현금·바우처\n$200씩', color:'#9b9b9b' },
+        ].map((c,i)=>(
+          <div key={i} className="box" style={{ padding:'10px 8px', textAlign:'center', borderTop:`3px solid ${c.color}` }}>
+            <div style={{ fontFamily:"'Caveat',cursive", fontSize:10, color:c.color, fontWeight:700, marginBottom:2 }}>{c.num}</div>
+            <div style={{ fontFamily:"'Caveat',cursive", fontSize:11, fontWeight:700, color:'#333', marginBottom:4 }}>{c.title}</div>
+            <div style={{ fontFamily:"'Caveat',cursive", fontSize:10, color:'#888', whiteSpace:'pre-line' }}>{c.sub}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* 집행 현황 가로 */}
+      <div className="box" style={{ padding:'12px' }}>
+        <div style={{ fontFamily:"'Caveat',cursive", fontSize:11, fontWeight:700, color:'#2b3a5c', marginBottom:8 }}>집행 현황 (2026.3.31 기준)</div>
+        <div style={{ display:'flex', gap:6, alignItems:'center' }}>
+          <div style={{ flex:1 }}>
+            <div style={{ height:12, background:'#eee', borderRadius:6, overflow:'hidden' }}>
+              <div style={{ width:'70%', height:'100%', background:'#c5d3f5', borderRadius:6 }} />
+            </div>
+            <div style={{ fontFamily:"'Caveat',cursive", fontSize:9, color:'#aaa', marginTop:2 }}>지원: 350,000,000원 / 500,000,000원</div>
+          </div>
+          <Label size={10} color='#666' weight={700}>70%</Label>
+        </div>
+        <div style={{ height:6 }} />
+        <div style={{ display:'flex', gap:6, alignItems:'center' }}>
+          <div style={{ flex:1 }}>
+            <div style={{ height:12, background:'#eee', borderRadius:6, overflow:'hidden' }}>
+              <div style={{ width:'16.54%', height:'100%', background:'#3b5bdb', borderRadius:6 }} />
+            </div>
+            <div style={{ fontFamily:"'Caveat',cursive", fontSize:9, color:'#aaa', marginTop:2 }}>집행: 82,697,395원 / 500,000,000원</div>
+          </div>
+          <Label size={10} color='#3b5bdb' weight={700}>16.54%</Label>
+        </div>
+      </div>
+    </div>
+
+    {/* Section 3: 중간 점검 */}
+    <div style={{ padding:'0 14px 14px' }}>
+      <SectionTitle>중간 점검 내용</SectionTitle>
+      <div style={{ display:'flex', flexDirection:'column', gap:6, marginBottom:10 }}>
+        {[
+          '탈락 사유의 투명한 전달 및 타 클러스터(FSL, CWG) 지원 연계',
+          '참여자 현황 대시보드 (BI 임베드 영역)',
+          '공식 채널 통한 권리 및 활동 안내 투명성 확보',
+        ].map((t,i)=>(
+          <div key={i} style={{ display:'flex', gap:8, alignItems:'flex-start', padding:'8px 10px', background:'#fff', border:'1px solid #e5e5e5', borderRadius:4 }}>
+            <div style={{ width:6, height:6, borderRadius:'50%', background:'#3b5bdb', flexShrink:0, marginTop:4 }} />
+            <Label size={10} color='#555'>{t}</Label>
+          </div>
+        ))}
+      </div>
+      <Rect w='100%' h={70} className='box-dash' style={{ marginBottom:8 }}>
+        <Label size={11} color='#bbb'>📊 대시보드 이미지 영역</Label>
+      </Rect>
+      <div style={{ display:'flex', justifyContent:'flex-end' }}>
+        <div className="box-accent" style={{ padding:'9px 16px', borderRadius:4, display:'inline-flex', gap:6, alignItems:'center' }}>
+          <Label size={12} color='#fff' weight={700}>📋 AAP Log book 보러가기 →</Label>
+        </div>
+      </div>
+    </div>
+
+    {/* Section 4 */}
+    <div style={{ padding:'0 14px 14px' }}>
+      <SectionTitle>사업 홍보 영상</SectionTitle>
+      <div style={{ position:'relative', paddingBottom:'56.25%', background:'#111827', borderRadius:4, overflow:'hidden' }}>
+        <div style={{ position:'absolute', inset:0, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:6 }}>
+          <div style={{ width:32, height:32, borderRadius:'50%', background:'rgba(255,255,255,0.15)', display:'flex', alignItems:'center', justifyContent:'center' }}>
+            <Label size={14} color='rgba(255,255,255,0.6)'>▶</Label>
+          </div>
+          <Label size={10} color='rgba(255,255,255,0.4)'>유튜브 영상 임베드 영역 (16:9)</Label>
+        </div>
+      </div>
+    </div>
+
+    {/* Footer */}
+    <div style={{ background:'#2b3a5c', padding:'10px 14px', textAlign:'center' }}>
+      <Label size={10} color='rgba(255,255,255,0.5)'>© 2026 World Vision Korea · CCK WALK Project</Label>
+    </div>
+  </div>
+);
+
+/* ──────────────────────────────────────────────
+   옵션 AB: A 타임라인 + B 대시보드 혼합형
+────────────────────────────────────────────── */
+const PhotoSlot = ({ label, h=80, cols=1 }) => (
+  <div className="box-dash" style={{
+    width:'100%', height:h, display:'flex', flexDirection:'column',
+    alignItems:'center', justifyContent:'center', gap:4, borderRadius:4
+  }}>
+    <span style={{ fontSize:16, opacity:0.5 }}>🖼</span>
+    <Label size={9} color='#bbb'>{label}</Label>
+  </div>
+);
+
+const OptionAB = () => (
+  <div className="wf" style={{ width:420, background:'#f7f8fc', border:'1px solid #ddd', borderRadius:4, overflow:'hidden', fontSize:12 }}>
+
+    {/* ── Header: B스타일 네비 ── */}
+    <div style={{ background:'#fff', borderBottom:'1px solid #e5e5e5', padding:'9px 16px', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+      <Label size={14} color='#1a3680' weight={700}>월드비전</Label>
+      <div style={{ display:'flex', gap:14 }}>
+        {['사업소개','진행현황','중간점검','홍보영상'].map(n=>(
+          <Label key={n} size={10} color='#888'>{n}</Label>
+        ))}
+      </div>
+    </div>
+
+    {/* ── Hero: B스타일 (통계 오버레이) ── */}
+    <div className="box-dark" style={{ padding:'24px 18px 18px' }}>
+      <div style={{ fontFamily:"'Caveat',cursive", fontSize:11, color:'#93aef0', letterSpacing:2, marginBottom:6 }}>CCK WALK PROJECT · SYRIA ALEPPO</div>
+      <div style={{ fontFamily:"'Caveat',cursive", fontSize:17, fontWeight:700, color:'#fff', lineHeight:1.45, marginBottom:18 }}>
+        시리아 알레포 주 제벨 사만 지역<br/>식량안보 강화 사업
+      </div>
+      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:8 }}>
+        {[
+          {label:'총 지원액', val:'5억원'},
+          {label:'선정 가구', val:'190가구'},
+          {label:'집행률', val:'16.54%'},
+        ].map((d,i)=>(
+          <div key={i} style={{ background:'rgba(255,255,255,0.12)', borderRadius:5, padding:'10px 6px', textAlign:'center' }}>
+            <div style={{ fontFamily:"'Caveat',cursive", fontSize:16, fontWeight:700, color:'#fff', marginBottom:3 }}>{d.val}</div>
+            <div style={{ fontFamily:"'Caveat',cursive", fontSize:9, color:'rgba(255,255,255,0.55)' }}>{d.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* ── Section 1: 사업 소개 (카드 그리드) ── */}
+    <div style={{ padding:'16px' }}>
+      <SectionTitle>① 사업 소개</SectionTitle>
+      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:8, marginBottom:14 }}>
+        {[
+          {k:'수행기관', v:'사회복지법인 월드비전'},
+          {k:'현지 파트너', v:'WV Intl. Syria Response'},
+          {k:'사업 기간', v:'2025.11.10 ~ 2026.10.31'},
+          {k:'총 지원액', v:'500,000,000원'},
+        ].map((r,i)=>(
+          <div key={i} className="box" style={{ padding:'10px 12px' }}>
+            <div style={{ fontFamily:"'Caveat',cursive", fontSize:9, color:'#aaa', marginBottom:4 }}>{r.k}</div>
+            <div style={{ fontFamily:"'Caveat',cursive", fontSize:11, fontWeight:700, color:'#2b3a5c' }}>{r.v}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* 지도 영역 */}
+      <div style={{ fontFamily:"'Caveat',cursive", fontSize:10, color:'#888', marginBottom:6 }}>📍 사업 지역</div>
+      <div className="box-dash" style={{ width:'100%', height:150, position:'relative', overflow:'hidden', borderRadius:4, marginBottom:0 }}>
+        <svg width="100%" height="100%" style={{ position:'absolute', inset:0 }} viewBox="0 0 388 150">
+          {/* 격자 배경 */}
+          {[0,1,2,3,4,5].map(i=>(
+            <line key={`h${i}`} x1="0" y1={i*30} x2="388" y2={i*30} stroke="#e8e8e8" strokeWidth="0.8" />
+          ))}
+          {[0,1,2,3,4,5,6,7,8,9,10,11,12].map(i=>(
+            <line key={`v${i}`} x1={i*34} y1="0" x2={i*34} y2="150" stroke="#e8e8e8" strokeWidth="0.8" />
+          ))}
+          {/* 시리아 단순화 외곽선 */}
+          <polygon
+            points="95,25 160,14 210,22 250,18 278,36 292,60 285,92 268,112 240,125 210,130 185,128 160,140 128,135 105,122 82,108 68,85 62,60 72,38"
+            fill="#dce8f7" stroke="#93aef0" strokeWidth="1.8" fillOpacity="0.65"
+          />
+          {/* 알레포 위치 핀 */}
+          <circle cx="170" cy="46" r="7" fill="#3b5bdb" opacity="0.9" />
+          <circle cx="170" cy="46" r="14" fill="#3b5bdb" fillOpacity="0.18" />
+          <line x1="170" y1="53" x2="170" y2="68" stroke="#3b5bdb" strokeWidth="2" />
+          <circle cx="170" cy="70" r="2.5" fill="#3b5bdb" />
+          {/* 라벨 */}
+          <rect x="108" y="74" width="126" height="18" rx="3" fill="white" fillOpacity="0.92" />
+          <text x="171" y="87" fontFamily="'Caveat',cursive" fontSize="11" fill="#1a3680" fontWeight="700" textAnchor="middle">알레포 주 · 제벨 사만</text>
+          {/* 시리아 텍스트 */}
+          <text x="220" y="90" fontFamily="'Caveat',cursive" fontSize="13" fill="#93aef0" fontWeight="600" opacity="0.8">시리아</text>
+        </svg>
+        <div style={{ position:'absolute', top:8, left:8 }}>
+          <span style={{ fontFamily:"'Caveat',cursive", fontSize:9, color:'#bbb' }}>지도 임베드 영역 (OpenStreetMap 등)</span>
+        </div>
+      </div>
+    </div>
+
+    {/* ── 현장 사진 3장 ── */}
+    <div style={{ padding:'0 16px 16px', display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:7 }}>
+      {['현장 사진 1','현장 사진 2','현장 사진 3'].map((p,i)=>(
+        <div key={i} className="box-dash" style={{ aspectRatio:'4/3', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:3 }}>
+          <span style={{ fontSize:16, opacity:0.4 }}>🖼</span>
+          <Label size={9} color='#ccc'>{p}</Label>
+        </div>
+      ))}
+    </div>
+
+    {/* ── Section 2: 진행 현황 (A 타임라인 스타일) ── */}
+    <div style={{ padding:'0 16px' }}>
+      <SectionTitle>② 사업 진행 현황</SectionTitle>
+      <div style={{ position:'relative', paddingLeft:24, marginBottom:12 }}>
+        <div style={{ position:'absolute', left:9, top:8, bottom:8, width:2, background:'#c5d3f5' }} />
+        {[
+          { step:'완료', text:'지방 당국 협의 및 위원회 구성', sub:'2025년 12월', color:'#3b5bdb', bg:'#e8f0fe' },
+          { step:'완료', text:'접수·실사 및 190가구 최종 선정', sub:'2026년 3월 말', color:'#3b5bdb', bg:'#e8f0fe' },
+          { step:'진행', text:'FFS 현장 실습 운영 및 모니터링', sub:'작물 생육 주기에 맞춘 교육 진행 중', color:'#e67e22', bg:'#fff8e1' },
+          { step:'변경', text:'현금·바우처 배분 계획 변경', sub:'현금 $200 + 바우처 $200 (승인 완료)', color:'#c0772a', bg:'#fff4e0' },
+        ].map((s, i) => (
+          <div key={i} style={{ display:'flex', alignItems:'flex-start', marginBottom:14, position:'relative' }}>
+            <div style={{
+              width:14, height:14, borderRadius:'50%', flexShrink:0, marginRight:12,
+              background: s.step==='완료' ? '#3b5bdb' : '#fff',
+              border: `2px solid ${s.step==='완료' ? '#3b5bdb' : s.color}`,
+              marginTop:3
+            }} />
+            <div style={{ flex:1 }}>
+              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', gap:6 }}>
+                <div style={{ fontFamily:"'Caveat',cursive", fontSize:12, fontWeight:700, color:'#2b3a5c' }}>{s.text}</div>
+                <div style={{
+                  fontFamily:"'Caveat',cursive", fontSize:9, padding:'1px 8px', borderRadius:10, flexShrink:0,
+                  background: s.bg, color: s.color, border:`1px solid ${s.color}40`
+                }}>{s.step}</div>
+              </div>
+              <div style={{ fontFamily:"'Caveat',cursive", fontSize:10, color:'#999', marginTop:2 }}>{s.sub}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* 집행 현황 위젯 */}
+      <div className="box" style={{ padding:'14px', marginBottom:16 }}>
+        <div style={{ fontFamily:"'Caveat',cursive", fontSize:11, fontWeight:700, color:'#2b3a5c', marginBottom:12 }}>집행 현황 (2026.3.31 기준)</div>
+        {[
+          { label:'지원 금액', val:'350,000,000원', total:'500,000,000원', pct:70, color:'#93aef0' },
+          { label:'집행 금액', val:'82,697,395원', total:'500,000,000원', pct:16.54, color:'#3b5bdb' },
+        ].map((p,i)=>(
+          <div key={i} style={{ marginBottom: i===0 ? 12 : 0 }}>
+            <div style={{ display:'flex', justifyContent:'space-between', marginBottom:5 }}>
+              <Label size={10} color='#777'>{p.label}: <b>{p.val}</b></Label>
+              <Label size={11} color={p.color} weight={700}>{p.pct}%</Label>
+            </div>
+            <div style={{ height:11, background:'#eee', borderRadius:6, overflow:'hidden' }}>
+              <div style={{ width:`${p.pct}%`, height:'100%', background:p.color, borderRadius:6 }} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* ── 와이드 현장 사진 ── */}
+    <div style={{ padding:'0 16px 16px' }}>
+      <PhotoSlot label="사업 현장 와이드 사진 영역 (예: 농업 실습 장면)" h={90} />
+    </div>
+
+    {/* ── Section 3: 중간 점검 ── */}
+    <div style={{ padding:'0 16px 16px' }}>
+      <SectionTitle>③ 중간 점검 내용</SectionTitle>
+      <div style={{ display:'flex', flexDirection:'column', gap:6, marginBottom:12 }}>
+        {[
+          '탈락 사유의 투명한 전달 및 타 클러스터(FSL, CWG) 지원 기회 연계',
+          '참여자 현황 대시보드 (BI 임베드 또는 요약 이미지)',
+          '공식 채널을 통한 권리 및 활동 안내 투명성 확보',
+        ].map((t,i)=>(
+          <div key={i} style={{ display:'flex', gap:8, alignItems:'flex-start', padding:'8px 10px', background:'#f5f8ff', border:'1px solid #dce4f5', borderRadius:4 }}>
+            <div style={{ width:5, height:5, borderRadius:'50%', background:'#3b5bdb', flexShrink:0, marginTop:4 }} />
+            <Label size={10} color='#555'>{t}</Label>
+          </div>
+        ))}
+      </div>
+
+      {/* BI 대시보드 플레이스홀더 */}
+      <Rect w='100%' h={90} className='box-dash' style={{ marginBottom:10 }}>
+        <Label size={11} color='#bbb'>📊 참여자 현황 대시보드 (이미지 / BI 임베드 영역)</Label>
+      </Rect>
+
+      {/* 사진 + AAP 버튼 나란히 */}
+      <div style={{ display:'grid', gridTemplateColumns:'1fr auto', gap:10, alignItems:'stretch' }}>
+        <PhotoSlot label="사진 영역" h={56} />
+        <div className="box-accent" style={{ padding:'10px 16px', borderRadius:4, display:'flex', alignItems:'center', gap:6, cursor:'pointer' }}>
+          <Label size={11} color='#fff' weight={700}>📋 AAP Log book →</Label>
+        </div>
+      </div>
+    </div>
+
+    {/* ── Section 4: 홍보 영상 ── */}
+    <div style={{ padding:'0 16px 16px' }}>
+      <SectionTitle>④ 사업 홍보 영상</SectionTitle>
+      <div style={{ position:'relative', paddingBottom:'56.25%', background:'#111827', borderRadius:4, overflow:'hidden' }}>
+        <div style={{ position:'absolute', inset:0, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:8 }}>
+          <div style={{ width:40, height:40, borderRadius:'50%', background:'rgba(255,255,255,0.12)', display:'flex', alignItems:'center', justifyContent:'center' }}>
+            <Label size={17} color='rgba(255,255,255,0.65)'>▶</Label>
+          </div>
+          <Label size={10} color='rgba(255,255,255,0.35)'>유튜브 영상 임베드 영역 (16:9)</Label>
+        </div>
+      </div>
+    </div>
+
+    {/* Footer */}
+    <div style={{ background:'#2b3a5c', padding:'10px 16px', textAlign:'center' }}>
+      <Label size={10} color='rgba(255,255,255,0.5)'>© 2026 World Vision Korea · CCK WALK Project</Label>
+    </div>
+  </div>
+);
+
+/* ──────────────────────────────────────────────
+   메인 캔버스
+────────────────────────────────────────────── */
+const App = () => (
+  <DesignCanvas>
+    <DCSection id="hybrid" title="혼합형 시안 (A 타임라인 + B 대시보드)">
+      <DCArtboard id="AB" label="A+B 혼합형 — 최종 방향" width={420} height={1480}>
+        <OptionAB />
+      </DCArtboard>
+    </DCSection>
+    <DCSection id="layouts" title="초기 탐색 시안 (참고용)">
+      <DCArtboard id="A" label="A. 타임라인 중심형" width={380} height={760}>
+        <OptionA />
+      </DCArtboard>
+      <DCArtboard id="B" label="B. 대시보드형 (데이터 전면)" width={380} height={760}>
+        <OptionB />
+      </DCArtboard>
+      <DCArtboard id="C" label="C. 보고서형 (사이드바 구조)" width={380} height={880}>
+        <OptionC />
+      </DCArtboard>
+    </DCSection>
+  </DesignCanvas>
+);
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

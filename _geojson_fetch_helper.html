@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>GeoJSON Fetcher v2</title></head>
+<body>
+<div id="status">Starting…</div>
+<div id="info" style="font-size:12px;margin-top:8px;white-space:pre-wrap;"></div>
+<script>
+// Douglas-Peucker
+function perp(pt,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.sqrt(dx*dx+dy*dy);if(!len)return Math.hypot(pt[0]-a[0],pt[1]-a[1]);return Math.abs(dy*pt[0]-dx*pt[1]+b[0]*a[1]-b[1]*a[0])/len;}
+function dp(pts,tol){if(pts.length<=2)return pts;let md=0,mi=0;for(let i=1;i<pts.length-1;i++){const d=perp(pts[i],pts[0],pts[pts.length-1]);if(d>md){md=d;mi=i;}}if(md>tol){return dp(pts.slice(0,mi+1),tol).slice(0,-1).concat(dp(pts.slice(mi),tol));}return[pts[0],pts[pts.length-1]];}
+function simpGeom(g,tol){if(!g)return g;if(g.type==='Polygon')return{type:'Polygon',coordinates:g.coordinates.map(r=>dp(r,tol))};if(g.type==='MultiPolygon')return{type:'MultiPolygon',coordinates:g.coordinates.map(p=>p.map(r=>dp(r,tol)))};return g;}
+function r2(geom){return JSON.parse(JSON.stringify(geom).replace(/-?\d+\.\d{3,}/g,n=>(Math.round(parseFloat(n)*100)/100).toString()));}
+
+// Fetch via Nominatim (CORS-enabled)
+const BASE = 'https://nominatim.openstreetmap.org';
+const HDR  = {'Accept-Language':'en','User-Agent':'CCK-WALK-map/1.0'};
+
+async function nomSearch(q, featuretype){
+  const url = BASE+'/search?format=geojson&polygon_geojson=1&polygon_threshold=0.02&limit=3'
+    +(featuretype?'&featuretype='+featuretype:'')+'&q='+encodeURIComponent(q);
+  log('GET '+url);
+  const res = await fetch(url,{headers:HDR});
+  if(!res.ok) throw new Error('HTTP '+res.status+' '+q);
+  const fc = await res.json();
+  log('Got '+fc.features.length+' features for: '+q);
+  return fc;
+}
+
+function log(msg){document.getElementById('info').textContent+=msg+'\n';}
+
+window.__c = null;
+
+(async()=>{
+  try{
+    document.getElementById('status').textContent='Fetching Syria…';
+    // Delay 1s between requests to respect Nominatim ToS
+    const syrFC = await nomSearch('Syria','country'); await delay(1100);
+    document.getElementById('status').textContent='Fetching Aleppo…';
+    const alFC  = await nomSearch('Aleppo Governorate Syria','state'); await delay(1100);
+    document.getElementById('status').textContent='Fetching Jebel Saman…';
+    const jbFC  = await nomSearch('Jebel Saman District Aleppo Syria'); await delay(500);
+
+    document.getElementById('status').textContent='Processing…';
+    const TOL=0.008;
+
+    function makeFC(fc, nameOverride){
+      if(!fc.features.length){log('WARN: no features for '+nameOverride);return{type:'FeatureCollection',features:[]};}
+      // pick the feature with the largest bbox area
+      const f = fc.features.reduce((best,cur)=>{
+        if(!best) return cur;
+        const bb=cur.bbox||[0,0,0,0];const bb2=best.bbox||[0,0,0,0];
+        return (bb[2]-bb[0])*(bb[3]-bb[1]) > (bb2[2]-bb2[0])*(bb2[3]-bb2[1]) ? cur : best;
+      }, null);
+      return {type:'FeatureCollection',features:[{
+        type:'Feature',
+        properties:{shapeName:nameOverride||f.properties.display_name},
+        geometry:r2(simpGeom(f.geometry,TOL))
+      }]};
+    }
+
+    const SYR = makeFC(syrFC,'Syria');
+    const ALP = makeFC(alFC,'Aleppo');
+    const JBL = makeFC(jbFC,'Jebel Saman');
+
+    const snippet=
+      'const SYRIA_BORDER='+JSON.stringify(SYR)+';\n'+
+      'const ALEPPO_GOVERNORATE='+JSON.stringify(ALP)+';\n'+
+      'const JEBEL_SAMAN_DISTRICT='+JSON.stringify(JBL)+';\n';
+
+    const CHUNK=3000;
+    window.__c=[];
+    for(let i=0;i<snippet.length;i+=CHUNK) window.__c.push(snippet.slice(i,i+CHUNK));
+
+    document.getElementById('status').textContent='READY:'+window.__c.length;
+    log('syr='+JSON.stringify(SYR).length+' al='+JSON.stringify(ALP).length+' jb='+JSON.stringify(JBL).length);
+    log('total='+snippet.length+' chars, chunks='+window.__c.length);
+  }catch(e){
+    document.getElementById('status').textContent='ERROR:'+e.message;
+    log(e.stack||e.message);
+  }
+})();
+
+function delay(ms){return new Promise(r=>setTimeout(r,ms));}
+</script>
+</body></html>
